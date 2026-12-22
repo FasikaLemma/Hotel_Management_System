@@ -13,7 +13,9 @@ namespace Hotel_System
      */
     class DBConnection
     {
-        private MySqlConnection _connection = new MySqlConnection("datasource=localhost;port=3306;username=root;password=Fasika1234#;database=hotelSystem");
+        private MySqlConnection _connection = new MySqlConnection(
+            "datasource=localhost;port=3306;username=root;database=hotelSystem;password="
+            + Environment.GetEnvironmentVariable("HOTEL_DB_PASSWORD"));
 
         //return connection
         public MySqlConnection GetConnection()
